@@ -674,12 +674,15 @@ footer {
 /* Reference-inspired navy portfolio layout */
 :root{--bg:#07133f;--bg2:#0b1c58;--ink:#f5f6ff;--muted:#a8b4df;--blue:#526bff;--lime:#d8ff42;--pink:#ff75bd;--line:rgba(220,230,255,.16)}
 body{background:#07133f}
-body:before{opacity:.52;background:linear-gradient(90deg,transparent calc(33.333% - .5px),var(--line) 33.333%,transparent calc(33.333% + .5px)),linear-gradient(90deg,transparent calc(66.666% - .5px),var(--line) 66.666%,transparent calc(66.666% + .5px)),linear-gradient(0deg,transparent calc(33.333% - .5px),var(--line) 33.333%,transparent calc(33.333% + .5px)),linear-gradient(0deg,transparent calc(66.666% - .5px),var(--line) 66.666%,transparent calc(66.666% + .5px))}
+body:before{opacity:.42;background-image:radial-gradient(circle,rgba(190,210,255,.52) 1px,transparent 1.45px),radial-gradient(circle,rgba(216,255,66,.22) .8px,transparent 1.4px);background-size:22px 22px,37px 37px;background-position:0 0,11px 13px;animation:dotsBlend 26s linear infinite;mask-image:linear-gradient(to bottom,transparent 0%,#000 12%,#000 88%,transparent 100%)}
+@keyframes dotsBlend{0%{background-position:0 0,11px 13px;opacity:.25}50%{background-position:44px 22px,-26px 50px;opacity:.52}100%{background-position:88px 44px,-63px 87px;opacity:.25}}
+.gel{background:linear-gradient(155deg,rgba(255,255,255,.78) 0%,rgba(205,244,255,.34) 18%,rgba(110,190,230,.12) 34%,rgba(255,255,255,.58) 48%,rgba(120,205,255,.16) 62%,rgba(245,255,255,.72) 78%,rgba(145,220,255,.22) 100%);background-size:240% 240%;background-position:0% 50%;background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-stroke:1px rgba(225,248,255,.32);text-shadow:0 0 3px rgba(225,250,255,.4),0 0 10px rgba(95,185,255,.22);animation:waterBlend 8s ease-in-out infinite,float 6s ease-in-out infinite;filter:drop-shadow(0 0 5px rgba(120,205,255,.2))}
+@keyframes waterBlend{0%{background-position:0% 50%;filter:drop-shadow(0 0 8px rgba(120,205,255,.34)) drop-shadow(0 14px 24px rgba(30,90,255,.20))}50%{background-position:100% 50%;filter:drop-shadow(0 0 18px rgba(190,240,255,.72)) drop-shadow(0 14px 30px rgba(45,130,255,.38))}100%{background-position:0% 50%;filter:drop-shadow(0 0 8px rgba(120,205,255,.34)) drop-shadow(0 14px 24px rgba(30,90,255,.20))}}
 .topbar{background:linear-gradient(180deg,rgba(7,19,63,.95),rgba(7,19,63,.15))}
-.hero{min-height:100svh;padding:120px clamp(24px,5vw,76px) 30px;gap:0;justify-content:space-between;background:radial-gradient(ellipse at 50% 61%,#152b7b 0,transparent 60%),#07133f}
+.hero{min-height:100svh;padding:120px clamp(24px,5vw,76px) 30px;gap:0;justify-content:space-between;background:#07133f}
 .hero-top{display:flex;justify-content:space-between;align-items:flex-start;width:100%;margin-bottom:25px}
 .hero-statement-title{font-size:clamp(2.7rem,7vw,6.4rem);line-height:.94;letter-spacing:-.055em;text-transform:uppercase;max-width:1000px;margin:0;z-index:1}
-.hero-art{min-height:clamp(250px,39vh,390px);width:100%;margin:-3px auto 0;isolation:isolate;overflow:hidden}
+.hero-art{min-height:clamp(250px,39vh,390px);width:100%;margin:-3px auto 0;isolation:isolate;overflow:visible;background:transparent}
 /* .mesh-glow{position:absolute;inset:0;z-index:0;background-image:radial-gradient(#526bff99 .8px,transparent 1.3px);background-size:9px 9px;mask-image:radial-gradient(ellipse at 50% 58%,#000 0,transparent 66%);opacity:.55} */
 /* .gel{font-size:clamp(8rem,28vw,23rem);background:linear-gradient(180deg,#fff 1%,#b6c7ff 17%,#617dff 38%,#223ab0 65%,#a9bbff 91%);filter:drop-shadow(0 3px 0 #16276e) drop-shadow(0 13px 0 #101d5b) drop-shadow(0 28px 24px #0008);text-shadow:0 0 26px #89a4ff70}
 .hero-bottom{width:100%;align-items:flex-end;margin-top:10px;gap:24px} */
@@ -939,21 +942,6 @@ body:before{opacity:.52;background:linear-gradient(90deg,transparent calc(33.333
 }
 @media(prefers-reduced-motion:reduce) {
   .project-grid { animation:none; }
-}
-
-
-/* Subtle snowfall overlay across every section */
-.snowfall {
-  position:fixed;
-  inset:0;
-  width:100%;
-  height:100%;
-  z-index:15;
-  pointer-events:none;
-  display:block;
-}
-@media (prefers-reduced-motion: reduce) {
-  .snowfall { display:none; }
 }
 
 
@@ -1230,9 +1218,24 @@ body.resume-open {overflow:hidden;}
 @media(prefers-reduced-motion:reduce) {.project-github {transition:none;}}
 
 </style>
+<style>.resume-swipe{position:relative;min-width:0;min-height:390px;display:grid;place-items:center;touch-action:pan-y;cursor:grab;overflow:hidden;user-select:none;-webkit-user-select:none;}
+.resume-swipe-card{position:absolute;width:min(78%,390px);min-height:300px;padding:28px;border:1px solid rgba(220,230,255,.14);border-radius:24px;background:linear-gradient(145deg,#111827,#090d20 72%);box-shadow:0 25px 70px #0008;transition:transform .42s ease,opacity .42s ease;display:flex;flex-direction:column;justify-content:space-between;user-select:none;}
+.resume-swipe-card:nth-child(1){transform:translateX(-18%) rotate(-7deg) scale(.88);opacity:.55}
+.resume-swipe-card:nth-child(2){transform:translateX(18%) rotate(7deg) scale(.88);opacity:.65}
+.resume-swipe-card:nth-child(3){transform:translateX(0) rotate(0) scale(1);z-index:2}
+.resume-swipe-card .card-index{font: .72rem var(--mono);color:#9aa4c8;letter-spacing:.18em}
+.resume-swipe-card .card-symbol{width:58px;height:58px;border:1px solid rgba(216,255,66,.35);border-radius:16px;display:grid;place-items:center;color:var(--lime);font-size:1.5rem}
+.resume-swipe-card .card-kicker{font: .7rem var(--mono);letter-spacing:.18em;color:var(--lime);text-transform:uppercase}
+.resume-swipe-card h4{font-size:clamp(1.45rem,3vw,2rem);line-height:1.2;margin:12px 0}
+.resume-swipe-card p{font:.78rem/1.7 var(--mono);color:var(--muted);margin:0}
+.resume-swipe-controls{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:16px;z-index:4}
+@media(max-width:700px){.resume-layout{grid-template-columns:1fr}.resume-swipe{min-height:360px;margin-top:20px}.resume-swipe-card{width:min(82%,340px);min-height:275px}}
+
+.resume-swipe.is-dragging{cursor:grabbing}.resume-swipe-hint{font:.68rem var(--mono);letter-spacing:.14em;color:var(--muted);text-align:center;margin-top:14px}
+</style>
 </head>
 <body>
-<canvas id="snowfall" class="snowfall" aria-hidden="true"></canvas>
+
 <div class="intro-loader" id="introLoader" aria-label="Loading portfolio" role="status">
   <div class="intro-loader-inner">
     <span class="intro-loader-label">PORTFOLIO / 2026</span>
@@ -1286,7 +1289,7 @@ body.resume-open {overflow:hidden;}
 <b>✳</b>
 <span>FastAPI</span>
 <b>✳</b>
-<span>Creative Development</span>
+<span>React</span>
 <b>✳</b>
 <span>GENERATIVE AI</span>
 <b>✳</b>
@@ -1300,7 +1303,7 @@ body.resume-open {overflow:hidden;}
 <b>✳</b>
 <span>REST API</span>
 <b>✳</b>
-<span>Creative Development</span>
+<span>React</span>
 <b>✳</b>
 </div>
 </div>
@@ -1322,6 +1325,20 @@ I enjoy turning ideas into functional web applications, working across frontend 
       <p class="about-copy reveal">With a background in Bachelor of Commerce in Computer Applications and a focus on Python Full Stack Development, I work with Python, Django, MySQL and modern web technologies. I enjoy learning, experimenting and building practical projects that bring ideas to life.</p>
       <div class="stats reveal"><div class="stat"><strong>05</strong><span>Featured projects</span></div><div class="stat"><strong>Full</strong><span>Stack mindset</span></div></div>
     </div>
+  </div>
+</section>
+
+<section class="section resume-section" id="highlights">
+  <div class="section-head"><span class="kicker">02 / Highlights</span><span class="eyebrow">SWIPE TO EXPLORE</span></div>
+  <div class="resume-layout" style="grid-template-columns:1fr;">
+    <div class="resume-swipe" aria-label="Swipe through portfolio highlights" tabindex="0">
+      <article class="resume-swipe-card"><div><span class="card-index">01 / 04</span><div class="card-symbol">✦</div></div><div><span class="card-kicker">Education</span><h4>B.Com Computer Application</h4><p>Mahatma Gandhi University</p></div></article>
+      <article class="resume-swipe-card"><div><span class="card-index">02 / 04</span><div class="card-symbol"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="25" height="25"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path fill="rgb(166, 245, 0)" d="M128 252.6C128 148.4 214 64 320 64C426 64 512 148.4 512 252.6C512 371.9 391.8 514.9 341.6 569.4C329.8 582.2 310.1 582.2 298.3 569.4C248.1 514.9 127.9 371.9 127.9 252.6zM320 320C355.3 320 384 291.3 384 256C384 220.7 355.3 192 320 192C284.7 192 256 220.7 256 256C256 291.3 284.7 320 320 320z"/></svg>
+   </div></div><div><span class="card-kicker">Location</span><h4>Idukki, Kerala</h4><p></p></div></article>
+      <article class="resume-swipe-card"><div><span class="card-index">03 / 04</span><div class="card-symbol"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="25" height="25"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path fill="rgb(166, 245, 0)" d="M64 160C64 124.7 92.7 96 128 96L512 96C547.3 96 576 124.7 576 160L576 400L512 400L512 160L128 160L128 400L64 400L64 160zM0 467.2C0 456.6 8.6 448 19.2 448L620.8 448C631.4 448 640 456.6 640 467.2C640 509.6 605.6 544 563.2 544L76.8 544C34.4 544 0 509.6 0 467.2zM281 273L250 304L281 335C290.4 344.4 290.4 359.6 281 368.9C271.6 378.2 256.4 378.3 247.1 368.9L199.1 320.9C189.7 311.5 189.7 296.3 199.1 287L247.1 239C256.5 229.6 271.7 229.6 281 239C290.3 248.4 290.4 263.6 281 272.9zM393 239L441 287C450.4 296.4 450.4 311.6 441 320.9L393 368.9C383.6 378.3 368.4 378.3 359.1 368.9C349.8 359.5 349.7 344.3 359.1 335L390.1 304L359.1 273C349.7 263.6 349.7 248.4 359.1 239.1C368.5 229.8 383.7 229.7 393 239.1z"/></svg></div></div><div><span class="card-kicker">Tech stack</span><h4>Python· Django · FastAPI</h4><p>Building web applications with MySQL, HTML, CSS and JavaScript, React.</p></div></article>
+      <article class="resume-swipe-card"><div><span class="card-index">04 / 04</span><div class="card-symbol"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="25" height="25"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path fill="rgb(166, 245, 0)" d="M64 144C64 117.5 85.5 96 112 96L208 96C234.5 96 256 117.5 256 144L256 160L384 160L384 144C384 117.5 405.5 96 432 96L528 96C554.5 96 576 117.5 576 144L576 240C576 266.5 554.5 288 528 288L432 288C405.5 288 384 266.5 384 240L384 224L256 224L256 240C256 247.3 254.3 254.3 251.4 260.5L320 352L400 352C426.5 352 448 373.5 448 400L448 496C448 522.5 426.5 544 400 544L304 544C277.5 544 256 522.5 256 496L256 400C256 392.7 257.7 385.7 260.6 379.5L192 288L112 288C85.5 288 64 266.5 64 240L64 144z"/></svg></div></div><div><span class="card-kicker">Selected work</span><h4>Spotly · BusGo · WhereNext</h4><p>Practical projects focused on discovery, commerce and travel.</p></div></article>
+
+    </div><p class="resume-swipe-hint">SWIPE OR DRAG TO EXPLORE</p>
   </div>
 </section>
 
@@ -1348,6 +1365,8 @@ I enjoy turning ideas into functional web applications, working across frontend 
         <span class="skill-pill"><i></i> Gen AI</span>
         <span class="skill-pill"><i></i> prompt engineering</span>
         <span class="skill-pill"><i></i> AI Tools</span>
+         <span class="skill-pill"><i></i> JavaScript</span>
+          <span class="skill-pill"><i></i> React</span>
 
       </div>
       <div class="skill-pills" aria-hidden="true">
@@ -1365,6 +1384,8 @@ I enjoy turning ideas into functional web applications, working across frontend 
         <span class="skill-pill"><i></i> Gen AI</span>
         <span class="skill-pill"><i></i> prompt engineering</span>
         <span class="skill-pill"><i></i> AI Tools</span>
+          <span class="skill-pill"><i></i> JavaScript</span>
+          <span class="skill-pill"><i></i> React</span>
       </div>
     </div>
   </div>
@@ -1684,70 +1705,6 @@ px`}
   }
   
 
-  // Lightweight viewport snowfall; remains active while the visitor scrolls.
-  (() => {
-    const canvas = document.getElementById('snowfall');
-    if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let width = 0, height = 0, flakes = [], raf = 0;
-    const makeFlake = (startAnywhere = false) => ({
-      x: Math.random() * width,
-      y: startAnywhere ? Math.random() * height : -8,
-      radius: Math.random() * 2.1 + 0.7,
-      speed: Math.random() * 0.75 + 0.35,
-      drift: Math.random() * 0.55 - 0.275,
-      sway: Math.random() * 0.018 + 0.006,
-      phase: Math.random() * Math.PI * 2,
-      alpha: Math.random() * 0.48 + 0.22
-    });
-
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.6);
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.min(85, Math.max(32, Math.round(width / 14)));
-      flakes = Array.from({ length: count }, () => makeFlake(true));
-    };
-
-    const draw = () => {
-      ctx.clearRect(0, 0, width, height);
-      for (const flake of flakes) {
-        flake.phase += flake.sway;
-        flake.y += flake.speed;
-        flake.x += flake.drift + Math.sin(flake.phase) * 0.45;
-
-        ctx.beginPath();
-        ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(245,248,255,${flake.alpha})`;
-        ctx.fill();
-
-        if (flake.y > height + 10 || flake.x < -12 || flake.x > width + 12) {
-          Object.assign(flake, makeFlake(false));
-          if (flake.x < -12 || flake.x > width + 12) flake.y = Math.random() * height;
-        }
-      }
-      raf = window.requestAnimationFrame(draw);
-    };
-
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        cancelAnimationFrame(raf);
-        raf = 0;
-      } else if (!raf) {
-        draw();
-      }
-    });
-    draw();
-  })();
-
-
   // Cinematic resume viewer: reveal the PDF only after the user opens it.
   (() => {
     const modal = document.getElementById('resumeModal');
@@ -1783,6 +1740,60 @@ px`}
   })();
 
 </script>
+
+<style>
+/* Audio-reactive ambient dots */
+body:before{opacity:calc(.28 + var(--music-level, 0) * .42);background-position:calc(var(--music-x, 0px)) calc(var(--music-y, 0px)),calc(11px + var(--music-x, 0px)) calc(13px - var(--music-y, 0px));filter:brightness(calc(1 + var(--music-level, 0) * 1.6));transition:opacity .12s linear,filter .12s linear}
+
+</style>
+<audio id="ambient-audio" src="images/bg-music.mp3.mpeg" autoplay loop preload="auto"></audio>
+<script>
+(()=>{
+ const audio=document.getElementById('ambient-audio');let ctx,analyser,source,data,raf;
+ async function startAnalysis(){
+  if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();analyser=ctx.createAnalyser();analyser.fftSize=128;data=new Uint8Array(analyser.frequencyBinCount);source=ctx.createMediaElementSource(audio);source.connect(analyser);analyser.connect(ctx.destination);}
+  if(ctx.state==='suspended')await ctx.resume();cancelAnimationFrame(raf);
+  const tick=()=>{analyser.getByteFrequencyData(data);let sum=0;for(let i=0;i<data.length;i++)sum+=data[i];const level=Math.min(1,(sum/data.length)/150);document.body.style.setProperty('--music-level',level.toFixed(3));raf=requestAnimationFrame(tick);};tick();
+ }
+ const tryPlay=()=>audio.play().then(startAnalysis).catch(()=>{});
+ window.addEventListener('load',tryPlay,{once:true});
+ // Browsers may block audible autoplay; retry after the first user gesture.
+ ['pointerdown','keydown','touchstart'].forEach(ev=>window.addEventListener(ev,()=>{if(audio.paused)tryPlay();},{once:true,passive:true}));
+})();
+</script>
+
+
+<style>
+/* Reference-inspired immersive dark ambient background + music-reactive particle field */
+html{background:#03050b}
+body{background:radial-gradient(ellipse at 52% 38%,#0c1d43 0%,#050a17 42%,#020308 78%)!important}
+body:before{position:fixed;inset:0;z-index:0;pointer-events:none;content:"";opacity:calc(.32 + var(--music-level,0) * .5);background-image:radial-gradient(circle,rgba(126,190,255,.72) 1px,transparent 1.7px),radial-gradient(circle,rgba(202,255,66,.42) .8px,transparent 1.6px);background-size:22px 22px,41px 41px;background-position:var(--music-x,0px) var(--music-y,0px),calc(13px - var(--music-x,0px)) calc(17px + var(--music-y,0px));filter:brightness(calc(1 + var(--music-level,0) * 2)) drop-shadow(0 0 calc(var(--music-level,0) * 10px) rgba(60,145,255,.7));transition:opacity .1s linear,filter .1s linear}
+body:after{content:"";position:fixed;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,rgba(28,91,210,calc(.08 + var(--music-level,0) * .2)),transparent 48%),radial-gradient(ellipse at 15% 80%,rgba(80,130,255,.08),transparent 35%);mix-blend-mode:screen;transition:background .12s linear}
+body>*{position:relative;z-index:1}
+.music-dock{background:rgba(3,8,20,.82)!important;border-color:rgba(126,190,255,.35)!important;box-shadow:0 0 28px rgba(30,100,255,.12),0 8px 30px #0006!important}
+@media(prefers-reduced-motion:reduce){body:before,body:after{transition:none}}
+</style>
+
+<script>
+(()=>{const deck=document.querySelector('.resume-swipe');if(!deck)return;const cards=[...deck.querySelectorAll('.resume-swipe-card')];let active=2,startX=0,startY=0,tracking=false;function paint(){cards.forEach((card,i)=>{const r=(i-active+cards.length)%cards.length;card.style.transform=r===0?'translateX(0) rotate(0) scale(1)':r===1?'translateX(18%) rotate(7deg) scale(.88)':'translateX(-18%) rotate(-7deg) scale(.88)';card.style.opacity=r===0?'1':r===1?'.65':'.5';card.style.zIndex=r===0?'3':r===1?'2':'1';});}const next=()=>{active=(active+1)%cards.length;paint()},prev=()=>{active=(active-1+cards.length)%cards.length;paint()};deck.addEventListener('pointerdown',e=>{tracking=true;startX=e.clientX;startY=e.clientY;deck.classList.add('is-dragging');deck.setPointerCapture?.(e.pointerId)});deck.addEventListener('pointerup',e=>{if(!tracking)return;tracking=false;deck.classList.remove('is-dragging');const dx=e.clientX-startX,dy=e.clientY-startY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))(dx<0?next:prev)()});deck.addEventListener('pointercancel',()=>{tracking=false;deck.classList.remove('is-dragging')});deck.addEventListener('keydown',e=>{if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')prev()});paint()})();
+</script>
+
+<style>
+/* Pointer/touch-driven halftone wave blending */
+body:before{
+  background-image:radial-gradient(circle,rgba(133,112,255,.9) 1.35px,transparent 2px),radial-gradient(circle,rgba(115,150,255,.58) 1px,transparent 1.8px),radial-gradient(ellipse 320px 240px at var(--wave-x,50%) var(--wave-y,50%),rgba(92,83,255,.42),transparent 72%);
+  background-size:22px 22px,36px 36px,100% 100%;
+  background-position:var(--music-x,0px) var(--music-y,0px),calc(13px - var(--music-x,0px)) calc(17px + var(--music-y,0px)),0 0;
+  opacity:calc(.24 + var(--wave-strength,.2) * .58 + var(--music-level,0) * .25);
+  filter:brightness(calc(1 + var(--wave-strength,.2) * .75 + var(--music-level,0) * 1.2));
+  transition:opacity .18s ease,filter .18s ease;
+}
+body:after{background:radial-gradient(ellipse 360px 260px at var(--wave-x,50%) var(--wave-y,50%),rgba(100,115,255,calc(.08 + var(--wave-strength,.2) * .28)),transparent 72%),radial-gradient(ellipse at 50% 42%,rgba(28,91,210,calc(.08 + var(--music-level,0) * .2)),transparent 48%);mix-blend-mode:screen}
+</style>
+<script>
+(()=>{let last=0;const root=document.documentElement;function move(e){const t=e.touches&&e.touches[0],x=t?t.clientX:e.clientX,y=t?t.clientY:e.clientY;if(x==null||y==null)return;root.style.setProperty('--wave-x',(x/innerWidth*100).toFixed(2)+'%');root.style.setProperty('--wave-y',(y/innerHeight*100).toFixed(2)+'%');root.style.setProperty('--wave-strength','1');clearTimeout(last);last=setTimeout(()=>root.style.setProperty('--wave-strength','.2'),420)}addEventListener('pointermove',move,{passive:true});addEventListener('touchmove',move,{passive:true});addEventListener('pointerdown',e=>{move(e);root.style.setProperty('--wave-strength','1.25')},{passive:true});})();
+</script>
+
 </body>
 </html>
 
@@ -1794,3 +1805,8 @@ px`}
 
 
 
+
+<style>
+#highlights.resume-section,#resume.resume-section{background:transparent!important;background-image:none!important;box-shadow:none!important}
+#highlights .resume-layout,#resume .resume-layout{background:transparent!important}
+</style>
